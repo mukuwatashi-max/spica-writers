@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>わたしの体質チェック｜Spica</title>
+<meta name="claude:search" content="アーユルヴェーダの体質（ドーシャ）チェックリスト。47項目を「子どものころ」と「ここ数ヶ月」で選ぶと、元の体質（プラクリティ）といまの状態（ヴィクリティ）、アーマ、こころの傾きが、風・火・大地の景色と棒グラフで表示される。結果はコピーでき、カウンセリング用の点数表も付く。生成り・墨・オリーブの落ち着いた見た目。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Noto+Sans+JP:wght@300;400;500&family=Shippori+Mincho:wght@500&display=swap">
+<style>
+/* 色と書体は「Spica_プロジェクト指示」第2章。--deep だけは文字と塗りの読みやすさのため、オリーブを少し濃くした色 */
+:root{color-scheme:light dark;
+--paper:light-dark(#FDFBF6,#211E19);--paper2:light-dark(#F5F1E7,#282520);--ink:light-dark(#3D3A33,#EBE6D9);--mid:light-dark(#6B665B,#B8B2A2);
+--olive:light-dark(#6E7F63,#A3B594);--deep:light-dark(#5C6C52,#A3B594);--ondeep:light-dark(#FDFBF6,#211E19);--sage:light-dark(#93A183,#8E9C80);
+--gold:light-dark(#B0985E,#CBB47F);--rule:light-dark(#E7E2D5,#3B372E);--past:light-dark(#C9CDB9,#5A5E4E);
+--band:light-dark(#5C6C52,#3F4A37);--onband:light-dark(#FDFBF6,#EBE6D9);--sky:light-dark(#EFE9DA,#2B2822);--far:light-dark(#C4CBB4,#4B5242);--near:light-dark(#6E7F63,#76856A);--water:light-dark(#DDE0D2,#363A31)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 16px/1.95 "Noto Sans JP","Hiragino Sans",system-ui,sans-serif;letter-spacing:.015em;font-feature-settings:"palt" 1;overflow-x:clip}
+h1,h2,h3{font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;font-weight:500;margin:0;word-break:keep-all;overflow-wrap:anywhere}
+[tabindex="-1"]:focus{outline:0!important}
+h1{font-size:clamp(31px,8vw,46px);line-height:1.3}
+h2{font-size:clamp(25px,6vw,34px);line-height:1.4}
+h3{font-size:20px;line-height:1.5}
+p{margin:0}
+svg{display:block}
+.w{width:min(100% - 40px,740px);margin-inline:auto}
+.band{padding-block:clamp(36px,7vw,64px)}
+.alt{background:var(--paper2)}
+.sub{color:var(--mid);font-size:15px;font-weight:400;line-height:1.85}
+.en{font:italic 500 17px/1.2 "Cormorant Garamond",serif;color:var(--mid);letter-spacing:.03em}
+
+button,.link{font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer}
+button{background:none;border:0;border-radius:2px;padding:0}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.go{display:grid;place-content:center;width:100%;min-height:60px;padding:12px 20px;background:var(--deep);color:var(--ondeep);font-weight:500;font-size:17px;line-height:1.5;text-align:center;text-decoration:none}
+.go small{display:block;font-weight:400;font-size:14px}
+.go.soft{background:var(--paper2);color:var(--ink)}
+.alt .go.soft{background:var(--paper)}
+.text{min-height:44px;padding:8px 4px;color:var(--mid);font-weight:400;font-size:15px;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:6px}
+.row{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center}
+
+/* はじめの画面 */
+.hero svg{width:100%;height:clamp(220px,42vh,400px)}
+.start{padding-block:32px 56px;display:grid;gap:26px}
+.start .acts{display:grid;gap:12px}
+.start ul{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.start li{padding-left:1.4em;position:relative}
+.start li::before{content:"";position:absolute;left:.2em;top:.85em;width:6px;height:6px;background:var(--gold);transform:rotate(45deg)}
+
+/* 質問 */
+.prog{position:sticky;top:0;z-index:2;background:var(--paper);padding-block:14px 12px}
+.prog p{display:flex;justify-content:space-between;gap:12px;font-size:14px;font-weight:400;color:var(--mid);line-height:1.5}
+.track{height:3px;background:var(--rule);margin-top:8px}
+.track i{display:block;height:100%;background:var(--olive)}
+.qs{padding-block:26px 60px}
+.qs>.sub{margin-top:8px}
+.q{padding-block:26px;border-bottom:1px solid var(--rule)}
+.q h3{margin-bottom:12px}
+.pair{display:grid;gap:10px}
+.seg{display:grid;grid-template-columns:6.4em repeat(3,minmax(0,1fr));gap:6px;align-items:center;border:0;margin:0;padding:0}
+.seg span{font-size:14px;font-weight:400;color:var(--mid);line-height:1.4}
+.seg button,.tick{background:var(--paper2);min-height:46px;font-size:15px;font-weight:400;line-height:1.4;color:var(--ink)}
+.seg button[aria-pressed=true],.tick[aria-pressed=true]{background:var(--deep);color:var(--ondeep);font-weight:500}
+@media(hover:hover){.seg button:hover,.tick:hover{box-shadow:inset 0 0 0 1px var(--sage)}}
+.ticks{display:grid;gap:8px;margin-top:24px}
+.tick{min-height:56px;padding:12px 18px;text-align:left;font-size:16px}
+.nav{display:grid;gap:8px;margin-top:32px}
+.blank{font-size:14px;color:var(--mid);font-weight:400;text-align:center}
+@media(min-width:680px){.pair.two{grid-template-columns:1fr 1fr;gap:24px}.pair.two .seg{grid-template-columns:repeat(3,minmax(0,1fr))}.pair.two .seg span{grid-column:1/-1}.ticks{grid-template-columns:1fr 1fr}}
+
+/* 結果 */
+.views{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.views.one{grid-template-columns:1fr}
+figure{margin:0}
+.views svg{width:100%;height:clamp(190px,36vh,340px)}
+figcaption{padding:10px 20px 0;font-size:14px;font-weight:400;color:var(--mid);text-align:center}
+.stack{display:grid;gap:18px;align-content:start}
+.note{font-size:14px;font-weight:400;color:var(--mid);line-height:1.8}
+.bars{display:grid;gap:26px;margin-top:10px}
+.bar h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin-bottom:6px}
+.bar h3 small{font:400 14px/1.5 "Noto Sans JP",sans-serif;color:var(--mid)}
+.b{display:grid;grid-template-columns:3.6em 1fr 3.4em;gap:10px;align-items:center;font-size:14px;font-weight:400;line-height:1.7}
+.b i{display:block;height:14px;border-radius:0 2px 2px 0;background:var(--olive);min-width:2px}
+.b i.p{background:var(--past)}
+.b b{font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+.up{background:var(--gold);color:light-dark(#211E19,#211E19);font:500 13px/1.6 "Noto Sans JP",sans-serif;padding:1px 8px;border-radius:2px}
+.list{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.list li{background:var(--paper);padding:5px 12px;font-size:15px;font-weight:400;line-height:1.7}
+.one-thing{background:var(--band);color:var(--onband)}
+.one-thing h2{margin-block:6px 14px}
+.one-thing p{font-weight:400}
+dl{margin:0;display:grid;gap:20px}
+dt{font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;font-size:18px;font-weight:500}
+dd{margin:0}
+@media(min-width:680px){dl.care>div{display:grid;grid-template-columns:9em 1fr;gap:20px}}
+.dots{display:flex;gap:6px;margin-block:6px 8px}
+.dots i{width:22px;height:10px;background:var(--rule)}
+.dots i.on{background:var(--olive)}
+.mind{display:grid;gap:36px}
+@media(min-width:680px){.mind{grid-template-columns:1fr 1fr;gap:48px}}
+details{border-block:1px solid var(--rule)}
+summary{cursor:pointer;min-height:60px;padding-block:16px;font-weight:500;line-height:1.7}
+table{border-collapse:collapse;width:100%;font-size:15px;font-weight:400;font-variant-numeric:tabular-nums}
+th,td{padding:9px 6px;text-align:right;border-bottom:1px solid var(--rule);font-weight:400}
+th:first-child{text-align:left}
+thead th{color:var(--mid);font-size:14px}
+.memo{padding-bottom:28px;display:grid;gap:18px}
+textarea{width:100%;min-height:220px;font:400 16px/1.7 "Noto Sans JP",sans-serif;color:var(--ink);background:var(--paper2);border:0;border-radius:2px;padding:14px}
+footer{border-top:1px solid var(--rule);padding-block:28px 48px}
+footer p{font-size:13px;font-weight:400;color:var(--mid);line-height:1.85}
+footer p+p{margin-top:10px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<footer><div class="w">
+<p>Spicaの施術は心と身体を整えるためのリラクゼーション・セルフケアであり、医療行為ではありません。病気の診断・治療や、症状の治癒・改善を約束するものではありません。</p>
+<p>このチェックは、アーユルヴェーダの考え方をもとにした、自分を知るための目安です。体調に不安があるとき、つらさが続くときは、医療機関へご相談ください。</p>
+</div></footer>
+<script>
+{
+/* ───────── 中身（文言を直すときは、ここから） ───────── */
+
+// 設問は「ドーシャチェックシート」2026年9月13日版の47項目。文言はそのまま、答えが寄らないように順番だけ混ぜてある。
+// [id, ドーシャ v=ヴァータ p=ピッタ k=カパ, 文言]　※idは保存に使うので変えない
+const PAGES=[
+ {area:"からだ",t:"体つきと、体温",q:[
+  ["v2","v","身体が細く、華奢である"],["p2","p","中肉中背である"],["k1","k","体格がよい"],
+  ["v1","v","手足が冷えやすい"],["p1","p","体が熱く、暑がりである"],["k2","k","体重が増えやすい"]]},
+ {area:"からだ",t:"肌と、髪",q:[
+  ["k3","k","肌がしっとりしている"],["v3","v","肌が乾燥しやすい"],["p3","p","肌に赤みが出やすい"],
+  ["p5","p","髪が細く、柔らかい"],["k4","k","髪が太く、豊かである"],["v4","v","髪が乾燥している"]]},
+ {area:"からだ",t:"目と歯、汗のこと",q:[
+  ["v5","v","目がよく動く"],["k5","k","目が大きく潤んでいる"],["v6","v","歯並びが不揃い"],
+  ["k6","k","歯が丈夫である"],["p4","p","汗をかきやすい"],["p6","p","白髪・抜け毛になりやすい"]]},
+ {area:"こころ",t:"動きかたの、くせ",q:[
+  ["v8","v","行動が早い"],["p8","p","決断が早い"],["k7","k","穏やかで落ち着いている"],
+  ["p7","p","集中力がある"],["v7","v","好奇心が旺盛"]]},
+ {area:"こころ",t:"覚えること、続けること",q:[
+  ["v9","v","物覚えが早い"],["k9","k","記憶力がよい"],["v10","v","忘れやすい"],
+  ["k8","k","忍耐力がある"],["p9","p","リーダーシップがある"]]},
+ {area:"こころ",t:"気持ちの、くせ",q:[
+  ["v11","v","不安・心配を感じやすい"],["p11","p","イライラしやすい"],["k11","k","変化を好まない"],
+  ["p10","p","完璧主義である"],["k10","k","愛情深い"]]},
+ {area:"消化",t:"食欲のこと",q:[
+  ["k12","k","食欲が安定している"],["v12","v","食欲にムラがある"],["p12","p","食欲が旺盛"],
+  ["k16","k","食べなくても我慢できる"],["p13","p","空腹になるとイライラする"]]},
+ {area:"消化",t:"食べたあとのこと",q:[
+  ["p14","p","消化が速い"],["k13","k","消化に時間がかかる"],["v15","v","消化が不規則である"],
+  ["k14","k","食後に眠くなる"],["p16","p","喉が渇きやすい"]]},
+ {area:"消化",t:"おなかと、お通じ",q:[
+  ["v14","v","お腹にガスがたまりやすい"],["v13","v","便秘しやすい"],
+  ["p15","p","便が柔らかい／下痢しやすい"],["k15","k","便がまとまっている"]]},
+ // ここから2つは、6月15日版シートのセラピスト記録より（ama=アーマ raj=ラジャス tam=タマス）
+ {area:"いまの重さ",t:"からだに、重さはありますか",tick:[
+  ["a1","ama","朝起きても重い"],["a2","ama","舌苔がある"],["a3","ama","食後眠くなる"],
+  ["a4","ama","むくみやすい"],["a5","ama","便や汗がスッキリしない"],["a6","ama","頭がぼんやりする"]]},
+ {area:"いまのこころ",t:"こころは、いまどんなふうですか",tick:[
+  ["r1","raj","常に考えている"],["t1","tam","やる気が出ない"],["r2","raj","焦り・緊張感が強い"],["t2","tam","動き出せない"],
+  ["r3","raj","情報・SNSで疲れる"],["t3","tam","気持ちが重い"],["r4","raj","比較してしまう"],["t4","tam","思考停止しやすい"],
+  ["r5","raj","力が抜けない"],["t5","tam","自分を後回しにする"]]}
+];
+const ANS=["あまり","少し","とても"];
+const D={v:{n:"風",yomi:"ヴァータ",el:"風・空"},p:{n:"火",yomi:"ピッタ",el:"火・水"},k:{n:"大地",yomi:"カパ",el:"水・地"}};
+
+// 判定の線引き（ポイント＝当てはまった度合い％の差）。シートに決まりがなかったので仮の値
+const NEAR=10;   // この差以内なら「ふたつ」「みっつ」の混合タイプとみなす
+const RISE=10;   // 元の体質よりこれ以上高いと「ふえている」とみなす
+const MIN=5;     // ひとつのドーシャにつき、最低これだけ答えがあれば結果を出す
+
+const TYPE={
+ v:["風のひと","軽やかで、感覚がこまやか。変化のなかで、いきいきするひと。","思いついたら、もう動いている。新しいこと、楽しいことに、まっすぐ心が向きます。そのぶん、予定や考えごとが重なると、足もとがふっと冷えるような日も、あるかもしれません。","あたたかさと、しっとりと、いつものリズム。"],
+ p:["火のひと","情熱があって、まっすぐ。決めたことを、やりとげるひと。","見通しを立てて、先へ進む力があります。頼られることも多いはず。そのぶん、熱がこもると、自分にもまわりにも、少しきびしくなる日が、あるかもしれません。","涼しさと、ゆるさと、「ここまで」の線引き。"],
+ k:["大地のひと","穏やかで、やさしい。そばにいると、まわりがほっとするひと。","ゆっくり、でも、たしかに続ける力があります。受けとめることが得意なそのぶん、ためこんで、からだも気持ちも重たくなる日が、あるかもしれません。","軽さと、あたたかさと、小さな変化。"],
+ vp:["風と火のひと","ひらめきと、行動力。思いついて、かたちにするひと。","風が火をあおるように、勢いよく進めます。楽しくて止まらないそのぶん、気づいたら使いきっていた、という日も、あるかもしれません。","静けさと、湿り気と、何もしない時間。"],
+ pk:["火と大地のひと","情熱と、粘りづよさ。じっくり、最後までやりとげるひと。","ぶれない力と、あたたかさの両方があります。がんばれてしまうそのぶん、熱も重さも、内がわにこもる日が、あるかもしれません。","軽さと、涼しさと、手放すこと。"],
+ vk:["風と大地のひと","軽やかさと、穏やかさ。ふたつの速さを、行き来するひと。","動きたい日と、動きたくない日。どちらも、ほんとうの「わたし」です。ふたつに共通するのは、冷えやすいこと。寒い季節は、ゆらぎやすいかもしれません。","あたたかさ。なにより、あたたかさ。"],
+ vpk:["風と火と大地のひと","三つが、近い高さで並んでいるひと。","軽やかさも、情熱も、穏やかさも、場面によって顔を出します。季節やまわりの影響を受けて、そのときどきで、ちがうところがゆらぎやすいかもしれません。","季節に合わせた、小さな調整。"]
+};
+const CARE={
+ v:{nature:"風は、軽くて、冷たくて、乾いて、よく動くもの。アーユルヴェーダでは、反対の「あたたかい、しっとり、静か」を足して、釣り合いをとると考えます。",
+  one:"足首まで、あたたかいお湯に10分。",how:"照明をひとつ落として、スマートフォンは別の部屋へ。上がったら、冷えないうちに靴下を。それだけの夜が、あってもいいかもしれません。",
+  add:"あたたかく、汁気のあるもの。おかゆ、スープ、煮込み。味でいうと、甘味・酸味・塩味。",less:"冷たい飲みもの、乾いたお菓子、食事をぬくこと。",live:"食べる時間と眠る時間を、だいたい同じに。予定をひとつ、減らしてみる。"},
+ p:{nature:"火は、熱くて、鋭くて、勢いのあるもの。アーユルヴェーダでは、反対の「涼しい、おだやか、ゆるやか」を足して、釣り合いをとると考えます。",
+  one:"今日のやることを、八割でおしまいに。",how:"寝る1時間前に画面を閉じて、部屋の灯りを落とす。続きは、明日の「わたし」に預けてみても、いいかもしれません。",
+  add:"ごはん、いも、青菜、豆。味でいうと、甘味・苦味・渋味。",less:"辛いもの、酸味や塩気の強いもの、お酒、空腹のままがんばること。",live:"お湯はぬるめに。競わない運動や、木のあるところを歩く時間を。"},
+ k:{nature:"大地と水は、重くて、ゆっくりで、しっとりとしたもの。アーユルヴェーダでは、反対の「軽い、あたたかい、動く」を足して、釣り合いをとると考えます。",
+  one:"明日の朝の、白湯の用意を。",how:"カップをひとつ、出しておく。起きたら白湯をゆっくり一杯、それから5分だけ、外の空気を吸いに。それだけの朝が、あってもいいかもしれません。",
+  add:"あたたかくて、軽いもの。生姜、葉もの、豆。味でいうと、辛味・苦味・渋味。",less:"甘いもの、乳製品、揚げもの、おなかがすいていないときの食事。",live:"朝を、少しだけ早めに。使っていないものを、ひとつ手放してみる。"}
+};
+const AMA=[["少なめ","いまは、重さは少なめのようです。この軽さを、おぼえておいてください。"],
+ ["中くらい","少し、たまりぎみかもしれません。夕食を軽めに、早めにしてみるところから。"],
+ ["多め","重さが、続いているのかもしれません。冷たいものを少し休んで、白湯をゆっくり。だるさやおなかの不調が続くときは、医療機関へご相談ください。"]];
+const MIND={
+ calm:"どちらも少なめ。静かで、澄んだところに近いようです。",
+ raj:"少し、動きすぎているのかもしれません。何かを足すより、情報や予定をひとつ減らす日を。",
+ tam:"少し、止まりぎみなのかもしれません。大きなことより、カーテンを開ける、顔を洗う、そのくらいから。",
+ both:"動きすぎと、止まりぎみ。その両方が、かわるがわる来ているのかもしれません。まずは、休むことを予定に入れてみてください。",
+ care:"気持ちの重さが2週間以上続くときは、ひとりで抱えずに、医療機関へご相談ください。"
+};
+const BOOK="https://salona.jp/book/spica-ayurveda-salon";
+
+/* ───────── ここから下は、しくみ ───────── */
+const KEY="spica-taishitsu-v1",app=document.getElementById("app"),ds=["v","p","k"];
+const items=PAGES.flatMap(p=>p.q||[]),ticks=PAGES.flatMap(p=>p.tick||[]);
+const fresh=()=>({view:"start",mode:"both",page:0,past:{},now:{},tick:{}});
+let s=fresh();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}};
+const has=o=>Object.keys(o).length>0;
+
+function calc(st){
+ const r={past:{},now:{},ptPast:{},ptNow:{}};
+ const by=d=>items.filter(i=>i[1]===d);
+ const pct=(o,l)=>l.length?Math.round(l.reduce((a,i)=>a+o[i[0]],0)/(l.length*2)*100):0;
+ // 比べるときは「両方に答えた項目」だけを使う。片方が空欄だと、答えた数の差がゆらぎに見えてしまうため
+ const pair=d=>by(d).filter(i=>i[0] in st.past&&i[0] in st.now),only=d=>by(d).filter(i=>i[0] in st.now);
+ r.enough=ds.every(d=>only(d).length>=MIN);
+ r.compare=ds.every(d=>pair(d).length>=MIN);
+ for(const d of ds){
+  const l=r.compare?pair(d):only(d);
+  r.now[d]=pct(st.now,l);r.past[d]=r.compare?pct(st.past,l):null;
+  r.ptNow[d]=[l.reduce((a,i)=>a+st.now[i[0]],0),l.length*2];
+  r.ptPast[d]=r.compare?[l.reduce((a,i)=>a+st.past[i[0]],0),l.length*2]:null;
+ }
+ const type=o=>{const x=[...ds].sort((a,b)=>o[b]-o[a]),k=o[x[0]]-o[x[2]]<=NEAR?ds:o[x[0]]-o[x[1]]<=NEAR?x.slice(0,2):x.slice(0,1);
+  return{key:ds.filter(d=>k.includes(d)).join(""),top:x[0]}};
+ r.base=type(r.compare?r.past:r.now);r.nowType=type(r.now);
+ r.diff=r.compare?Object.fromEntries(ds.map(d=>[d,r.now[d]-r.past[d]])):null;
+ r.rise=r.compare?ds.filter(d=>r.diff[d]>=RISE).sort((a,b)=>r.diff[b]-r.diff[a]):[];
+ r.more=r.compare?items.filter(i=>i[0] in st.past&&i[0] in st.now&&st.now[i[0]]>st.past[i[0]]):[];
+ const n=g=>ticks.filter(t=>t[1]===g&&st.tick[t[0]]).length;
+ r.ama=n("ama");r.raj=n("raj");r.tam=n("tam");
+ r.care=r.rise[0]||(r.base.key==="vpk"?"v":r.base.top); // 三つ並びでゆらぎなしのときは、いちばん動きやすいとされるヴァータから
+ return r;
+}
+
+// 風の線の数・火の大きさ・大地の高さを、答えの度合い（%）から描く
+function scene(o,label){
+ const f=d=>Math.min(1,Math.max(0,(o[d]-15)/60)),v=f("v"),p=f("p"),k=f("k"),H=420;
+ const R=34+p*66,cy=222-p*50,far=H-96-k*150,near=H-58-k*104,n=1+Math.round(v*7);
+ const wind=[...Array(n)].map((_,i)=>{const x=330+((i*137)%210),y=44+i*(190/Math.max(n,4)),w=150+((i*83)%120);
+  return`<path d="M${x} ${y}c${w*.4} -26 ${w*.7} 22 ${w} 0s${w*.5} -38 ${w*.62} -14s-22 26 -34 10"/>`}).join("");
+ const leaf=[...Array(Math.round(v*5))].map((_,i)=>`<path transform="translate(${400+i*83} ${96+((i*61)%120)}) rotate(${i*47})" d="M0 0c8 -9 20 -9 26 0c-6 9 -18 9 -26 0z"/>`).join("");
+ return`<svg viewBox="0 0 1200 ${H}" preserveAspectRatio="xMidYMax slice" role="img" aria-label="${label}">
+ <rect width="1200" height="${H}" fill="var(--sky)"/>
+ <circle cx="652" cy="${cy}" r="${R*1.42}" fill="var(--gold)" opacity=".16"/><circle cx="652" cy="${cy}" r="${R}" fill="var(--gold)"/>
+ <path d="M0 ${far+30}C180 ${far-34} 330 ${far+44} 520 ${far+14}S840 ${far-46} 980 ${far+8}S1130 ${far+34} 1200 ${far}V${H}H0Z" fill="var(--far)"/>
+ <path d="M0 ${near-8}C200 ${near+40} 380 ${near-34} 560 ${near+6}S860 ${near+44} 1000 ${near-4}S1140 ${near-20} 1200 ${near+8}V${H}H0Z" fill="var(--near)"/>
+ <path d="M0 ${H-34}C240 ${H-48} 420 ${H-24} 640 ${H-36}S1010 ${H-46} 1200 ${H-32}V${H}H0Z" fill="var(--water)"/>
+ <g fill="none" stroke="var(--near)" stroke-width="1.6" stroke-linecap="round" opacity=".55"><path d="M430 ${H-16}h70M540 ${H-10}h46M660 ${H-18}h84M770 ${H-9}h40"/></g>
+ <g fill="none" stroke="var(--mid)" stroke-width="2" stroke-linecap="round" opacity=".7">${wind}</g>
+ <g fill="var(--olive)">${leaf}</g></svg>`;
+}
+
+const names=l=>l.map(d=>D[d].n).join("と、");
+const plural=l=>l.length===3?"三つとも":names(l);
+const esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+
+function start(){
+ const going=has(s.now)||has(s.past)||has(s.tick);
+ return`<div class="hero">${scene({v:52,p:46,k:44},"風の線、まるい火、なだらかな大地の景色")}</div>
+ <div class="w start"><div class="stack" style="gap:12px"><p class="en">Spica Ayurveda</p><h1 tabindex="-1">わたしの体質チェック</h1>
+ <p>生まれもった「わたし」と、いまの「わたし」。アーユルヴェーダでは、このふたつを分けて、そっと見くらべます。風と、火と、大地。どれが良い、悪い、はありません。</p></div>
+ <div class="acts">${going?`<button class="go" data-a="resume">続きから<small>${s.done?"結果を見る":`${s.page+1}ページ目（全${PAGES.length}ページ）`}</small></button>`:""}
+ <button class="go ${going?"soft":""}" data-a="both">くわしく見る<small>元の体質と、いまの状態</small></button>
+ <button class="go soft" data-a="now">いまの状態だけ見る<small>答える数は、くわしく見るときの約半分</small></button></div>
+ <ul class="sub"><li>47の項目を、直感で選んでいきます</li><li>わからないところは、空欄のままで大丈夫</li><li>途中で閉じても、続きから始められます</li><li>答えは、この端末の中だけに保存されます。送信はされません</li></ul>
+ ${going?erase():""}</div>`;
+}
+const erase=()=>s.ask?`<div class="row" role="group" aria-label="消去の確認"><span>答えをすべて消しますか</span><button class="text" data-a="wipe">消す</button><button class="text" data-a="keep">やめる</button></div>`
+ :`<div><button class="text" data-a="ask">答えを消して、つぎの方へ</button></div>`;
+
+function question(){
+ const P=PAGES[s.page],left=PAGES.length-s.page-1,both=s.mode==="both";
+ const seg=(id,w,l)=>`<div class="seg" role="group" aria-label="${l}"><span>${l}</span>${ANS.map((a,i)=>`<button data-q="${id}" data-w="${w}" data-v="${i}" aria-pressed="${s[w][id]===i}">${a}</button>`).join("")}</div>`;
+ return`<div class="prog"><div class="w"><p><span>${P.area}のこと</span><span>${left?`あと${left}ページ`:"最後のページ"}</span></p><div class="track"><i style="width:${(s.page+1)/PAGES.length*100}%"></i></div></div></div>
+ <div class="w qs"><h2 tabindex="-1">${P.t}</h2>
+ <p class="sub">${P.tick?"ここ数ヶ月で、当てはまるものをいくつでも。なければ、そのままつぎへ。":both?"「子どものころ」は、幼少期から学童期。思い出せなければ、空欄で。":"ここ数ヶ月の「わたし」に、いちばん近いものを。"}</p>
+ ${P.tick?`<div class="ticks">${P.tick.map(t=>`<button class="tick" data-t="${t[0]}" aria-pressed="${!!s.tick[t[0]]}">${t[2]}</button>`).join("")}</div>`
+ :P.q.map(i=>`<section class="q"><h3>${i[2]}</h3><div class="pair ${both?"two":""}">${both?seg(i[0],"past","子どものころ"):""}${seg(i[0],"now","ここ数ヶ月")}</div></section>`).join("")}
+ <div class="nav"><p class="blank" id="blank" aria-live="polite">${blank()}</p><button class="go" data-a="next">${left?"つぎへ":"結果を見る"}</button>
+ <div class="row"><button class="text" data-a="back">${s.page?"ひとつ前へ":"はじめの画面へ"}</button></div></div></div>`;
+}
+function blank(){
+ const P=PAGES[s.page];if(P.tick)return"";
+ const w=s.mode==="both"?["past","now"]:["now"],n=P.q.reduce((a,i)=>a+w.filter(x=>!(i[0] in s[x])).length,0);
+ return n?`空欄が${n}つ。このまま進んでも大丈夫です`:"このページは、ぜんぶ選べました";
+}
+
+function more(){
+ const miss=PAGES.map((p,i)=>[p,i]).filter(([p])=>p.q&&p.q.some(q=>!(q[0] in s.now)));
+ return`<div class="w band stack"><h2 tabindex="-1">もう少しだけ、選んでみてください</h2>
+ <p>風・火・大地、それぞれ${MIN}つ以上の答えがあると、結果をお見せできます。空欄があるのは、このページです。</p>
+ <div class="ticks" style="margin-top:0">${miss.map(([p,i])=>`<button class="tick" data-p="${i}">${p.t}</button>`).join("")}</div></div>`;
+}
+
+function result(){
+ const r=calc(s);if(!r.enough)return more();
+ const T=TYPE[r.base.key],C=CARE[r.care],up=r.rise,A=r.ama>4?2:r.ama>2?1:0;
+ const mind=r.raj>=3&&r.tam>=3?"both":Math.max(r.raj,r.tam)<2?"calm":r.raj>=r.tam?"raj":"tam";
+ const bar=(l,n,c)=>`<div class="b"><span>${l}</span><i class="${c}" style="width:${n}%"></i><b>${n}%</b></div>`;
+ const dots=(n,m)=>`<div class="dots" role="img" aria-label="${m}つのうち${n}つ">${[...Array(m)].map((_,i)=>`<i class="${i<n?"on":""}"></i>`).join("")}</div>`;
+ const moved=up.length?r.more.filter(i=>up.includes(i[1])):[];
+ return`<div class="views ${r.compare?"":"one"}">${r.compare?`<figure>${scene(r.past,"元の体質の景色")}<figcaption>元のわたし</figcaption></figure>`:""}<figure>${scene(r.now,"いまの状態の景色")}<figcaption>いまのわたし</figcaption></figure></div>
+ <div class="w band stack" style="padding-top:28px"><p class="sub">${r.compare?"元の体質（プラクリティ）は":"ここ数ヶ月の状態（ヴィクリティ）で、目立っているのは"}</p>
+ <h1 tabindex="-1">${r.compare?T[0]:r.nowType.key==="vpk"?"風と、火と、大地":names([...r.nowType.key])}</h1>
+ ${r.compare?`<p style="font-weight:400">${T[1]}</p><p>${T[2]}</p><p><span class="sub">戻る場所は　</span>${T[3]}</p>`
+  :`<p>${r.nowType.key==="vpk"?"三つが、近い高さで並んでいます。":"いまの「わたし」に、いちばん強く出ているところです。"}生まれもった体質とくらべると、これが「いつものわたし」なのか、「いまのゆらぎ」なのかが見えてきます。</p>
+  ${s.mode==="both"?`<p class="note">子どものころの答えが少なめなので、いまの状態だけで見ています。</p>`:""}<button class="go soft" data-a="addpast">子どものころのことも、選んでみる</button>`}
+ <p class="note">景色は、あなたの答えから描いています。風の線の数、火の大きさ、大地の高さが、それぞれの強さです。</p></div>
+
+ <div class="alt band"><div class="w stack"><h2>${!r.compare?"いまの、三つの高さ":up.length?`いまは、${plural(up)}がふえています`:"いまは、元のわたしの近くにいます"}</h2>
+ ${r.compare?`<p>${up.length?"子どものころより高くなったところを、アーユルヴェーダでは「いま、ゆらいでいるところ」と考えます。":"大きくふえているところは、見あたりませんでした。いまの過ごしかたが、「わたし」に合っているのかもしれません。"}</p>`:""}
+ <div class="bars">${ds.map(d=>`<div class="bar"><h3>${D[d].n}${up.includes(d)?`<span class="up">＋${r.diff[d]}</span>`:""}<small>${D[d].yomi}（${D[d].el}）</small></h3>${r.compare?bar("元",r.past[d],"p"):""}${bar("いま",r.now[d],"")}</div>`).join("")}</div>
+ <p class="note">数字は、それぞれの項目に当てはまった度合いです。${r.compare?"「子どものころ」と「ここ数ヶ月」の両方に答えた項目だけで、くらべています。":""}</p>
+ ${moved.length?`<h3 style="margin-top:10px">子どものころより、強くなったこと</h3><ul class="list">${moved.map(i=>`<li>${i[2]}</li>`).join("")}</ul>`:""}</div></div>
+
+ <div class="one-thing band"><div class="w"><p>今夜できる、ひとつだけ</p><h2>${C.one}</h2><p>${C.how}</p></div></div>
+
+ <div class="w band stack"><h2>${up.length?`ふえた${D[r.care].n}と、つきあう`:`${D[r.care].n}と、つきあう`}</h2>
+ <p>${up.length>1?`まずは、いちばん大きく動いた${D[r.care].n}から。`:r.base.key==="vpk"&&!up.length?"三つが近い高さのときは、まず風から。アーユルヴェーダでは、風がいちばん動きやすいと考えます。":r.compare&&!up.length?"元の体質で高いところは、ゆらぐときも、そこから動きやすいと考えます。":""}${C.nature}</p>
+ <dl class="care"><div><dt>足してみる</dt><dd>${C.add}</dd></div><div><dt>ひかえめに</dt><dd>${C.less}</dd></div><div><dt>過ごしかた</dt><dd>${C.live}</dd></div></dl>
+ <p class="note">妊娠中の方、持病のある方、通院中の方、食事の制限がある方は、主治医の指示を優先してください。</p></div>
+
+ <div class="alt band"><div class="w mind">
+ <div class="stack" style="gap:8px"><h3>からだの重さ（アーマ）　${AMA[A][0]}</h3>${dots(r.ama,6)}<p>${AMA[A][1]}</p><p class="note">消化しきれずに、からだに残ったもの。アーユルヴェーダでは、それを「アーマ」と呼びます。</p></div>
+ <div class="stack" style="gap:8px"><h3>こころの傾き</h3><p class="note">動きすぎ（ラジャス）　${r.raj}／5</p>${dots(r.raj,5)}<p class="note">止まりぎみ（タマス）　${r.tam}／5</p>${dots(r.tam,5)}<p>${MIND[mind]}</p>${r.tam>=4?`<p style="font-weight:400">${MIND.care}</p>`:""}</div></div></div>
+
+ <div class="w band stack"><h2>この結果は、入口です</h2>
+ <p>${r.compare?`おなじ「${T[0]}」でも、`:"おなじ結果でも、"}ゆらぎかたは、ひとりずつちがいます。Spicaでは、この結果をもとにお話をうかがいながら、その日のオイルを、一緒に選んでいきます。</p>
+ <button class="go" data-a="copy" id="copy">結果をコピーする</button><div id="copied" aria-live="polite"></div>
+ <a class="go soft" href="${BOOK}" target="_blank" rel="noopener">Spicaの予約ページを見る</a>
+ <details><summary>カウンセリング用の、くわしい記録</summary><div class="memo">
+ <table><thead><tr><th>ドーシャ</th>${r.compare?"<th>元の体質</th>":""}<th>いま</th>${r.compare?"<th>差</th>":""}</tr></thead><tbody>${ds.map(d=>`<tr><th>${D[d].yomi}</th>${r.compare?`<td>${r.ptPast[d].join("／")}点</td>`:""}<td>${r.ptNow[d].join("／")}点</td>${r.compare?`<td>${sign(r.diff[d])}</td>`:""}</tr>`).join("")}</tbody></table>
+ ${ds.map(d=>{const l=items.filter(i=>i[1]===d&&s.now[i[0]]===2);return`<div><h3>${D[d].yomi}で、いま「とても」</h3><p style="font-weight:400">${l.length?l.map(i=>i[2]+(r.more.includes(i)?"（↑）":"")).join("、"):"なし"}</p></div>`}).join("")}
+ <div><h3>アーマ・こころ</h3><p style="font-weight:400">${ticks.filter(t=>s.tick[t[0]]).map(t=>t[2]).join("、")||"なし"}</p></div>
+ <p class="note">${r.compare?"（↑）は、子どものころより強くなった項目。差は、当てはまった度合いの差です。":""}ふたつのドーシャの差が${NEAR}以内なら混合タイプ、元の体質より${RISE}以上高いと「ふえている」としています。</p></div></details>
+ <div class="row"><button class="text" data-a="review">答えを見なおす</button><button class="text" data-a="again">いまの状態だけ、もう一度</button></div>${erase()}</div>`;
+}
+const sign=n=>n>0?"＋"+n:n<0?"−"+(-n):"±0";
+
+function summary(){
+ const r=calc(s),d=new Date(),L=[];
+ L.push(`Spica 体質チェック　${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日`);
+ L.push(r.compare?`元の体質：${TYPE[r.base.key][0]}（${[...r.base.key].map(x=>D[x].yomi).join("・")}）`:`いま目立つところ：${[...r.nowType.key].map(x=>D[x].yomi).join("・")}`);
+ if(r.compare)L.push(`いまのゆらぎ：${r.rise.length?r.rise.map(x=>`${D[x].yomi} ＋${r.diff[x]}`).join("、"):"大きなゆらぎなし"}`);
+ L.push("");
+ for(const x of ds)L.push(`${D[x].yomi}　${r.compare?`元 ${r.past[x]}%（${r.ptPast[x].join("/")}点）→ `:""}いま ${r.now[x]}%（${r.ptNow[x].join("/")}点）`);
+ L.push(`アーマ ${r.ama}/6　ラジャス ${r.raj}/5　タマス ${r.tam}/5`);
+ const m=r.more.filter(i=>r.rise.includes(i[1]));
+ if(m.length)L.push("",`子どものころより強くなったこと：${m.map(i=>i[2]).join("、")}`);
+ const t=ticks.filter(t=>s.tick[t[0]]);if(t.length)L.push(`いま当てはまること：${t.map(i=>i[2]).join("、")}`);
+ L.push("",`今夜できる、ひとつ：${CARE[r.care].one}`);
+ return L.join("\n");
+}
+
+function draw(top=true){
+ app.innerHTML=s.view==="q"?question():s.view==="result"?result():start();
+ save();
+ if(top){scrollTo(0,0);app.querySelector("[tabindex='-1']")?.focus({preventScroll:true})}
+}
+const act={
+ both(){s.mode="both";s.page=0;s.view="q";s.done=false},
+ now(){s.mode="now";s.page=0;s.view="q";s.done=false},
+ resume(){s.view=s.done?"result":"q"},
+ next(){if(s.page<PAGES.length-1)s.page++;else{s.view="result";s.done=true}},
+ back(){if(s.page)s.page--;else s.view="start"},
+ addpast(){s.mode="both";s.page=0;s.view="q";s.done=false},
+ review(){s.page=0;s.view="q";s.done=false},
+ again(){s.mode="now";s.now={};s.tick={};s.page=0;s.view="q";s.done=false},
+ ask(){s.ask=true},keep(){s.ask=false},wipe(){s=fresh()}
+};
+app.addEventListener("click",async e=>{
+ const b=e.target.closest("button");if(!b)return;const x=b.dataset;
+ if(x.q){const o=s[x.w],v=+x.v;if(o[x.q]===v)delete o[x.q];else o[x.q]=v;
+  b.parentNode.querySelectorAll("button").forEach(n=>n.setAttribute("aria-pressed",o[x.q]===+n.dataset.v));
+  document.getElementById("blank").textContent=blank();save();return}
+ if(x.t){if(s.tick[x.t])delete s.tick[x.t];else s.tick[x.t]=1;b.setAttribute("aria-pressed",!!s.tick[x.t]);save();return}
+ if(x.p){s.page=+x.p;s.view="q";s.done=false;draw();return}
+ if(x.a==="copy"){const t=summary(),out=document.getElementById("copied");
+  try{await navigator.clipboard.writeText(t);out.innerHTML=`<p class="note">コピーしました。LINEやメモに、そのまま貼りつけられます。</p>`}
+  catch(_){out.innerHTML=`<p class="note">自動でコピーできませんでした。下の文を長押しして、コピーしてください。</p><textarea readonly aria-label="結果の文">${esc(t)}</textarea>`;out.querySelector("textarea").select()}
+  return}
+ if(act[x.a]){act[x.a]();draw(!["ask","keep"].includes(x.a))}
+});
+function boot(d){const o=d&&d.now?d:load();if(o&&o.now)s={...fresh(),...o,ask:false};
+ if(!(d&&d.now))s.view="start"; // 開きなおしたときは、前の方の結果をいきなり見せず「続きから」を出す
+ s.page=Math.min(PAGES.length-1,Math.max(0,s.page|0));draw()}
+window.claude?.hot?.snapshot?.(()=>s);
+if(window.claude?.hot?.ready)window.claude.hot.ready(boot);else boot(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
