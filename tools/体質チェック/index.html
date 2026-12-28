@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>わたしの体質チェック｜Spica</title>
-<meta name="claude:search" content="アーユルヴェーダの体質（ドーシャ）チェックリスト。47項目を「子どものころ」と「ここ数ヶ月」で選ぶと、元の体質（プラクリティ）といまの状態（ヴィクリティ）、アーマ、こころの傾きが、ヴァータ・ピッタ・カパの名前で、景色の絵と棒グラフつきで表示される。結果はコピーしてとっておけ、貼りもどすと同じ結果をまた開ける。カウンセリング用の点数表も付く。生成り・墨・オリーブの落ち着いた見た目。">
+<meta name="claude:search" content="アーユルヴェーダの体質（ドーシャ）チェックリスト。からだ・こころ・暮らし・消化の48項目を「子どものころ」と「ここ数ヶ月」で選ぶと、元の体質（プラクリティ）といまの状態（ヴィクリティ）、アーマ、こころの傾きが、ヴァータ・ピッタ・カパの名前で、景色の絵と棒グラフつきで表示される。結果はコピーしてとっておけ、貼りもどすと同じ結果をまた開ける。カウンセリング用の点数表も付く。生成り・墨・オリーブの落ち着いた見た目。">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Noto+Sans+JP:wght@300;400;500&family=Shippori+Mincho:wght@500&display=swap">
 <style>
 /* 色と書体は「Spica_プロジェクト指示」第2章。--deep だけは文字と塗りの読みやすさのため、オリーブを少し濃くした色 */
@@ -124,7 +124,9 @@ footer p+p{margin-top:10px}
 {
 /* ───────── 中身（文言を直すときは、ここから） ───────── */
 
-// 設問は「ドーシャチェックシート」2026年9月13日版の47項目。文言はそのまま、答えが寄らないように順番だけ混ぜてある。
+// 設問は48項目（からだ18・こころ18・暮らし6・消化6、ドーシャごとに16ずつ）。答えが寄らないように順番は混ぜてある。
+// v1〜v15 p1〜p16 k1〜k16 は「ドーシャチェックシート」2026年9月13日版。食の項目が多かったので8つ外し（下の OLD）、
+// v16〜 p17〜 k17〜 の眠り・疲れかた・話しかたを、6月15日版と6月28日版のシートから足した（2026年12月28日）
 // [id, ドーシャ v=ヴァータ p=ピッタ k=カパ, 文言]　※idは保存に使うので変えない
 const PAGES=[
  {area:"からだ",t:"体つきと、体温",q:[
@@ -136,24 +138,21 @@ const PAGES=[
  {area:"からだ",t:"目と歯、汗のこと",q:[
   ["v5","v","目がよく動く"],["k5","k","目が大きく潤んでいる"],["v6","v","歯並びが不揃い"],
   ["k6","k","歯が丈夫である"],["p4","p","汗をかきやすい"],["p6","p","白髪・抜け毛になりやすい"]]},
- {area:"こころ",t:"動きかたの、くせ",q:[
+ {area:"こころ",t:"動きかたと、話しかた",q:[
   ["v8","v","行動が早い"],["p8","p","決断が早い"],["k7","k","穏やかで落ち着いている"],
-  ["p7","p","集中力がある"],["v7","v","好奇心が旺盛"]]},
+  ["p19","p","はっきりと、説得力のある話しかた"],["k19","k","ゆっくり、落ち着いた声で話す"],["v18","v","早口である"]]},
  {area:"こころ",t:"覚えること、続けること",q:[
-  ["v9","v","物覚えが早い"],["k9","k","記憶力がよい"],["v10","v","忘れやすい"],
-  ["k8","k","忍耐力がある"],["p9","p","リーダーシップがある"]]},
+  ["v9","v","物覚えが早い"],["k9","k","記憶力がよい"],["p7","p","集中力がある"],
+  ["v10","v","忘れやすい"],["k8","k","忍耐力がある"],["p9","p","リーダーシップがある"]]},
  {area:"こころ",t:"気持ちの、くせ",q:[
-  ["v11","v","不安・心配を感じやすい"],["p11","p","イライラしやすい"],["k11","k","変化を好まない"],
-  ["p10","p","完璧主義である"],["k10","k","愛情深い"]]},
- {area:"消化",t:"食欲のこと",q:[
-  ["k12","k","食欲が安定している"],["v12","v","食欲にムラがある"],["p12","p","食欲が旺盛"],
-  ["k16","k","食べなくても我慢できる"],["p13","p","空腹になるとイライラする"]]},
- {area:"消化",t:"食べたあとのこと",q:[
-  ["p14","p","消化が速い"],["k13","k","消化に時間がかかる"],["v15","v","消化が不規則である"],
-  ["k14","k","食後に眠くなる"],["p16","p","喉が渇きやすい"]]},
- {area:"消化",t:"おなかと、お通じ",q:[
-  ["v14","v","お腹にガスがたまりやすい"],["v13","v","便秘しやすい"],
-  ["p15","p","便が柔らかい／下痢しやすい"],["k15","k","便がまとまっている"]]},
+  ["v7","v","好奇心が旺盛"],["p11","p","イライラしやすい"],["k11","k","変化を好まない"],
+  ["v11","v","不安・心配を感じやすい"],["k10","k","愛情深い"],["p10","p","完璧主義である"]]},
+ {area:"暮らし",t:"眠りと、疲れかた",q:[
+  ["k17","k","眠りが深く、よく眠れる"],["v16","v","寝つきが悪い・眠りが浅い"],["p17","p","夜中に目が覚めやすい"],
+  ["p18","p","頑張りすぎる"],["v17","v","疲れると一気に消耗する"],["k18","k","疲れると動けなくなる"]]},
+ {area:"消化",t:"食欲と、おなかのこと",q:[
+  ["v12","v","食欲にムラがある"],["p13","p","空腹になるとイライラする"],["k16","k","食べなくても我慢できる"],
+  ["k13","k","消化に時間がかかる"],["v13","v","便秘しやすい"],["p15","p","便が柔らかい／下痢しやすい"]]},
  // ここから2つは、6月15日版シートのセラピスト記録より（ama=アーマ raj=ラジャス tam=タマス）
  {area:"いまの重さ",t:"からだに、重さはありますか",tick:[
   ["a1","ama","朝起きても重い"],["a2","ama","舌苔がある"],["a3","ama","食後眠くなる"],
@@ -163,6 +162,9 @@ const PAGES=[
   ["r3","raj","情報・SNSで疲れる"],["t3","tam","気持ちが重い"],["r4","raj","比較してしまう"],["t4","tam","思考停止しやすい"],
   ["r5","raj","力が抜けない"],["t5","tam","自分を後回しにする"]]}
 ];
+// 外した項目。前の版で答えた方の結果を、そのまま開くために残してある（消さない）
+const OLD=[["v14","v","お腹にガスがたまりやすい"],["v15","v","消化が不規則である"],["p12","p","食欲が旺盛"],["p14","p","消化が速い"],["p16","p","喉が渇きやすい"],
+ ["k12","k","食欲が安定している"],["k14","k","食後に眠くなる"],["k15","k","便がまとまっている"]];
 const ANS=["あまり","少し","とても"];
 const D={v:{n:"ヴァータ",el:"風・空"},p:{n:"ピッタ",el:"火・水"},k:{n:"カパ",el:"水・地"}};
 
@@ -181,16 +183,20 @@ const TYPE={
  vk:["軽やかさと、穏やかさ。ふたつの速さを、行き来するひと。","動きたい日と、動きたくない日。どちらも、ほんとうの「わたし」です。ふたつに共通するのは、冷えやすいこと。寒い季節は、ゆらぎやすいかもしれません。","あたたかさ。なにより、あたたかさ。"],
  vpk:["三つが、近い高さで並んでいるひと。","軽やかさも、情熱も、穏やかさも、場面によって顔を出します。季節やまわりの影響を受けて、そのときどきで、ちがうところがゆらぎやすいかもしれません。","季節に合わせた、小さな調整。"]
 };
+// food・body・mind が結果のヒント3行。add・less は「カウンセリング用の、くわしい記録」に出る食の目安
 const CARE={
  v:{nature:"ヴァータは、風と空。軽くて、冷たくて、乾いて、よく動くもの。アーユルヴェーダでは、反対の「あたたかい、しっとり、静か」を足して、釣り合いをとると考えます。",
   one:"足首まで、あたたかいお湯に10分。",how:"照明をひとつ落として、スマートフォンは別の部屋へ。上がったら、冷えないうちに靴下を。それだけの夜が、あってもいいかもしれません。",
-  add:"あたたかく、汁気のあるもの。おかゆ、スープ、煮込み。味でいうと、甘味・酸味・塩味。",less:"冷たい飲みもの、乾いたお菓子、食事をぬくこと。",live:"食べる時間と眠る時間を、だいたい同じに。予定をひとつ、減らしてみる。"},
+  add:"あたたかく、汁気のあるもの。おかゆ、スープ、煮込み。味でいうと、甘味・酸味・塩味。",less:"冷たい飲みもの、乾いたお菓子、食事をぬくこと。",
+  body:"眠る時間を、だいたい同じに。首とおなかと足首を、冷やさないように。",mind:"予定をひとつ、減らしてみる。",food:"あたたかく、汁気のあるものを。冷たい飲みものは、ひかえめに。"},
  p:{nature:"ピッタは、火と水。熱くて、鋭くて、勢いのあるもの。アーユルヴェーダでは、反対の「涼しい、おだやか、ゆるやか」を足して、釣り合いをとると考えます。",
   one:"今日のやることを、八割でおしまいに。",how:"寝る1時間前に画面を閉じて、部屋の灯りを落とす。続きは、明日の「わたし」に預けてみても、いいかもしれません。",
-  add:"ごはん、いも、青菜、豆。味でいうと、甘味・苦味・渋味。",less:"辛いもの、酸味や塩気の強いもの、お酒、空腹のままがんばること。",live:"お湯はぬるめに。競わない運動や、木のあるところを歩く時間を。"},
+  add:"ごはん、いも、青菜、豆。味でいうと、甘味・苦味・渋味。",less:"辛いもの、酸味や塩気の強いもの、お酒、空腹のままがんばること。",
+  body:"お湯はぬるめに。競わない運動や、木のあるところを歩く時間を。",mind:"「ここまで」を、先に決めておく。",food:"ごはん、いも、青菜、豆。辛いものとお酒は、ひかえめに。"},
  k:{nature:"カパは、水と地。重くて、ゆっくりで、しっとりとしたもの。アーユルヴェーダでは、反対の「軽い、あたたかい、動く」を足して、釣り合いをとると考えます。",
   one:"明日の朝の、白湯の用意を。",how:"カップをひとつ、出しておく。起きたら白湯をゆっくり一杯、それから5分だけ、外の空気を吸いに。それだけの朝が、あってもいいかもしれません。",
-  add:"あたたかくて、軽いもの。生姜、葉もの、豆。味でいうと、辛味・苦味・渋味。",less:"甘いもの、乳製品、揚げもの、おなかがすいていないときの食事。",live:"朝を、少しだけ早めに。使っていないものを、ひとつ手放してみる。"}
+  add:"あたたかくて、軽いもの。生姜、葉もの、豆。味でいうと、辛味・苦味・渋味。",less:"甘いもの、乳製品、揚げもの、おなかがすいていないときの食事。",
+  body:"朝を、少しだけ早めに。軽く汗ばむくらい、からだを動かしてみる。",mind:"使っていないものを、ひとつ手放してみる。",food:"あたたかくて、軽いものを。甘いものと揚げものは、ひかえめに。"}
 };
 const AMA=[["少なめ","いまは、重さは少なめのようです。この軽さを、おぼえておいてください。"],
  ["中くらい","少し、たまりぎみかもしれません。夕食を軽めに、早めにしてみるところから。"],
@@ -206,15 +212,19 @@ const BOOK="https://salona.jp/book/spica-ayurveda-salon";
 
 /* ───────── ここから下は、しくみ ───────── */
 const KEY="spica-taishitsu-v1",app=document.getElementById("app"),ds=["v","p","k"];
-const items=PAGES.flatMap(p=>p.q||[]),ticks=PAGES.flatMap(p=>p.tick||[]);
-const fresh=()=>({view:"start",mode:"both",page:0,past:{},now:{},tick:{}});
+const cur=PAGES.flatMap(p=>p.q||[]),ticks=PAGES.flatMap(p=>p.tick||[]);
+// 版ごとの設問の並び。「ひらくコード」はこの順で読み書きするので、出したあとは変えない。設問を変えるときは 3 を足す
+const run=l=>ds.flatMap((d,i)=>l[i].map(n=>d+n)),to=(a,b)=>[...Array(b-a+1)].map((_,i)=>a+i);
+const SET={1:run([to(1,15),to(1,16),to(1,16)]),2:run([[...to(1,13),16,17,18],[...to(1,11),13,15,17,18,19],[...to(1,11),13,16,17,18,19]])};
+const itemsOf=st=>[...cur,...OLD].filter(i=>SET[st.ver].includes(i[0]));
+const fresh=()=>({ver:2,view:"start",mode:"both",page:0,past:{},now:{},tick:{}});
 let s=fresh();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}};
 const has=o=>Object.keys(o).length>0;
 
 function calc(st){
- const r={past:{},now:{},ptPast:{},ptNow:{}};
+ const r={past:{},now:{},ptPast:{},ptNow:{}},items=itemsOf(st);
  const by=d=>items.filter(i=>i[1]===d);
  const pct=(o,l)=>l.length?Math.round(l.reduce((a,i)=>a+o[i[0]],0)/(l.length*2)*100):0;
  // 比べるときは「両方に答えた項目」だけを使う。片方が空欄だと、答えた数の差がゆらぎに見えてしまうため
@@ -269,7 +279,7 @@ function start(){
  <div class="acts">${going?`<button class="go" data-a="resume">続きから<small>${s.done?"結果を見る":`${s.page+1}ページ目（全${PAGES.length}ページ）`}</small></button>`:""}
  <button class="go ${going?"soft":""}" data-a="both">くわしく見る<small>元の体質と、いまの状態</small></button>
  <button class="go soft" data-a="now">いまの状態だけ見る<small>答える数は、くわしく見るときの約半分</small></button></div>
- <ul class="sub"><li>47の項目を、直感で選んでいきます</li><li>わからないところは、空欄のままで大丈夫</li><li>途中で閉じても、同じスマホの同じ画面からなら、続きから始められます</li><li>答えは、この端末の中だけに保存されます。送信はされません</li></ul>
+ <ul class="sub"><li>${cur.length}の項目を、直感で選んでいきます</li><li>わからないところは、空欄のままで大丈夫</li><li>途中で閉じても、同じスマホの同じ画面からなら、続きから始められます</li><li>答えは、この端末の中だけに保存されます。送信はされません</li></ul>
  <div class="stack">${s.open?`<div class="keep stack" style="gap:12px"><label for="code" style="font-weight:400">コピーしてあった結果の文を、まるごと貼ってください</label><textarea id="code"></textarea>
  ${going?`<p class="note">いま入っている答えは、貼った結果に置きかわります。</p>`:""}<div class="out" aria-live="polite"></div><button class="go" data-a="load">この結果をひらく</button></div>`
  :`<div><button class="text" data-a="open">とっておいた結果をひらく</button></div>`}
@@ -328,7 +338,7 @@ function result(){
 
  <div class="w band stack"><h2>${up.length?`ふえた${D[r.care].n}と、つきあう`:`${D[r.care].n}と、つきあう`}</h2>
  <p>${up.length>1?`まずは、いちばん大きく動いた${D[r.care].n}から。`:r.base.key==="vpk"&&!up.length?"三つが近い高さのときは、まずヴァータから。アーユルヴェーダでは、ヴァータがいちばん動きやすいと考えます。":r.compare&&!up.length?"元の体質で高いところは、ゆらぐときも、そこから動きやすいと考えます。":""}${C.nature}</p>
- <dl class="care"><div><dt>足してみる</dt><dd>${C.add}</dd></div><div><dt>ひかえめに</dt><dd>${C.less}</dd></div><div><dt>過ごしかた</dt><dd>${C.live}</dd></div></dl>
+ <dl class="care"><div><dt>からだ</dt><dd>${C.body}</dd></div><div><dt>こころ</dt><dd>${C.mind}</dd></div><div><dt>食べもの</dt><dd>${C.food}</dd></div></dl>
  <p class="note">妊娠中の方、持病のある方、通院中の方、食事の制限がある方は、主治医の指示を優先してください。</p></div>
 
  <div class="alt band"><div class="w mind">
@@ -341,8 +351,9 @@ function result(){
  <a class="go soft" href="${BOOK}" target="_blank" rel="noopener">Spicaの予約ページを見る</a>
  <details><summary>カウンセリング用の、くわしい記録</summary><div class="memo">
  <table><thead><tr><th>ドーシャ</th>${r.compare?"<th>元の体質</th>":""}<th>いま</th>${r.compare?"<th>差</th>":""}</tr></thead><tbody>${ds.map(d=>`<tr><th>${D[d].n}</th>${r.compare?`<td>${r.ptPast[d].join("／")}点</td>`:""}<td>${r.ptNow[d].join("／")}点</td>${r.compare?`<td>${sign(r.diff[d])}</td>`:""}</tr>`).join("")}</tbody></table>
- ${ds.map(d=>{const l=items.filter(i=>i[1]===d&&s.now[i[0]]===2);return`<div><h3>${D[d].n}で、いま「とても」</h3><p style="font-weight:400">${l.length?l.map(i=>i[2]+(r.more.includes(i)?"（↑）":"")).join("、"):"なし"}</p></div>`}).join("")}
+ ${ds.map(d=>{const l=itemsOf(s).filter(i=>i[1]===d&&s.now[i[0]]===2);return`<div><h3>${D[d].n}で、いま「とても」</h3><p style="font-weight:400">${l.length?l.map(i=>i[2]+(r.more.includes(i)?"（↑）":"")).join("、"):"なし"}</p></div>`}).join("")}
  <div><h3>アーマ・こころ</h3><p style="font-weight:400">${ticks.filter(t=>s.tick[t[0]]).map(t=>t[2]).join("、")||"なし"}</p></div>
+ <div><h3>食の目安（${D[r.care].n}）</h3><p style="font-weight:400">足してみる：${C.add}<br>ひかえめに：${C.less}</p></div>
  <p class="note">${r.compare?"（↑）は、子どものころより強くなった項目。差は、当てはまった度合いの差です。":""}ふたつのドーシャの差が${NEAR}以内なら混合タイプ、元の体質より${RISE}以上高いと「ふえている」としています。</p></div></details>
  <div class="row"><button class="text" data-a="review">答えを見なおす</button><button class="text" data-a="again">いまの状態だけ、もう一度</button></div>${erase()}</div>`;
 }
@@ -350,21 +361,21 @@ const today=()=>{const d=new Date();return[d.getFullYear(),d.getMonth()+1,d.getD
 const jp=d=>`${d[0]}年${d[1]}月${d[2]}日`;
 
 // 「ひらくコード」：答えと日付を1つの文字列にしたもの。コピーした文に入れておき、貼りもどすと同じ結果が開く。
-// 並びはidの固定順（ページの順番を変えても、前のコードが開ける）。設問を増減するときは S1 を S2 にして、S1の読みかたも残すこと
-const IDS=["v","p","k"].flatMap((d,i)=>[...Array([15,16,16][i])].map((_,n)=>d+(n+1))),TIDS=["a1","a2","a3","a4","a5","a6","r1","r2","r3","r4","r5","t1","t2","t3","t4","t5"];
+const TIDS=["a1","a2","a3","a4","a5","a6","r1","r2","r3","r4","r5","t1","t2","t3","t4","t5"];
 const DAY0=Date.UTC(2026,0,1),sum36=x=>([...x].reduce((a,c)=>a+parseInt(c,16),0)%36).toString(36);
 function encode(st){
  const d=st.date||today(),a=(o,i)=>i in o?o[i]+1:0;
- const hex=Math.round((Date.UTC(d[0],d[1]-1,d[2])-DAY0)/864e5).toString(16).padStart(4,"0")+IDS.map(i=>(a(st.past,i)*4+a(st.now,i)).toString(16)).join("")+TIDS.reduce((n,i)=>n*2+(st.tick[i]?1:0),0).toString(16).padStart(4,"0");
- return("S1-"+BigInt("0x1"+hex).toString(36)+sum36(hex)).toUpperCase();
+ const hex=Math.round((Date.UTC(d[0],d[1]-1,d[2])-DAY0)/864e5).toString(16).padStart(4,"0")+SET[st.ver].map(i=>(a(st.past,i)*4+a(st.now,i)).toString(16)).join("")+TIDS.reduce((n,i)=>n*2+(st.tick[i]?1:0),0).toString(16).padStart(4,"0");
+ return(`S${st.ver}-`+BigInt("0x1"+hex).toString(36)+sum36(hex)).toUpperCase();
 }
 function decode(text){
- for(const m of text.normalize("NFKC").toLowerCase().matchAll(/s1-([0-9a-z]{30,60})/g)){
-  let n=0n;for(const c of m[1].slice(0,-1))n=n*36n+BigInt(parseInt(c,36));
+ for(const m of text.normalize("NFKC").toLowerCase().matchAll(/s([12])-([0-9a-z]{30,60})/g)){
+  const ids=SET[m[1]];let n=0n;for(const c of m[2].slice(0,-1))n=n*36n+BigInt(parseInt(c,36));
   const h=n.toString(16),x=h.slice(1);
-  if(h[0]!=="1"||x.length!==55||sum36(x)!==m[1].slice(-1))continue;
-  const o=fresh(),D1=new Date(DAY0+parseInt(x.slice(0,4),16)*864e5),bits=parseInt(x.slice(51),16);
-  IDS.forEach((id,i)=>{const v=parseInt(x[4+i],16);if(v>>2)o.past[id]=(v>>2)-1;if(v&3)o.now[id]=(v&3)-1});
+  if(h[0]!=="1"||x.length!==ids.length+8||sum36(x)!==m[2].slice(-1))continue;
+  const o=fresh(),D1=new Date(DAY0+parseInt(x.slice(0,4),16)*864e5),bits=parseInt(x.slice(-4),16);
+  o.ver=+m[1];
+  ids.forEach((id,i)=>{const v=parseInt(x[4+i],16);if(v>>2)o.past[id]=(v>>2)-1;if(v&3)o.now[id]=(v&3)-1});
   TIDS.forEach((id,i)=>{if(bits>>(15-i)&1)o.tick[id]=1});
   o.date=[D1.getUTCFullYear(),D1.getUTCMonth()+1,D1.getUTCDate()];o.mode=has(o.past)?"both":"now";o.done=true;o.view="result";
   return o;
@@ -394,15 +405,21 @@ function draw(top=true){
  save();
  if(top){scrollTo(0,0);app.querySelector("[tabindex='-1']")?.focus({preventScroll:true})}
 }
+// 前の版の答えを、いまの設問に移す（外した項目の答えは捨て、足した項目は空欄。空欄のある最初のページから）
+function renew(){
+ if(s.ver===2)return;
+ for(const w of["past","now"])for(const k of Object.keys(s[w]))if(!SET[2].includes(k))delete s[w][k];
+ s.ver=2;const i=PAGES.findIndex(p=>p.tick||p.q.some(q=>!(q[0] in s.now)));s.page=i;
+}
 const act={
- both(){s.mode="both";s.page=0;s.view="q";s.done=false},
- now(){s.mode="now";s.page=0;s.view="q";s.done=false},
+ both(){renew();s.mode="both";s.page=0;s.view="q";s.done=false},
+ now(){renew();s.mode="now";s.page=0;s.view="q";s.done=false},
  resume(){s.view=s.done?"result":"q"},
  next(){if(s.page<PAGES.length-1)s.page++;else{s.view="result";s.done=true;s.date=today()}},
  back(){if(s.page)s.page--;else s.view="start"},
- addpast(){s.mode="both";s.page=0;s.view="q";s.done=false},
- review(){s.page=0;s.view="q";s.done=false},
- again(){s.mode="now";s.now={};s.tick={};s.page=0;s.view="q";s.done=false},
+ addpast(){renew();s.mode="both";s.page=0;s.view="q";s.done=false},
+ review(){renew();s.page=0;s.view="q";s.done=false},
+ again(){renew();s.mode="now";s.now={};s.tick={};s.page=0;s.view="q";s.done=false},
  open(){s.open=true},ask(){s.ask=true},keep(){s.ask=false},wipe(){s=fresh()}
 };
 app.addEventListener("click",async e=>{
@@ -421,7 +438,7 @@ app.addEventListener("click",async e=>{
   return}
  if(act[x.a]){act[x.a]();draw(!["ask","keep","open"].includes(x.a));if(x.a==="open")document.getElementById("code").focus()}
 });
-function boot(d){const o=d&&d.now?d:load();if(o&&o.now)s={...fresh(),...o,ask:false,open:false};
+function boot(d){const o=d&&d.now?d:load();if(o&&o.now){s={...fresh(),...o,ver:o.ver||1,ask:false,open:false};if(!s.done)renew()}
  if(!(d&&d.now))s.view="start"; // 開きなおしたときは、前の方の結果をいきなり見せず「続きから」を出す
  s.page=Math.min(PAGES.length-1,Math.max(0,s.page|0));draw()}
 window.claude?.hot?.snapshot?.(()=>s);
